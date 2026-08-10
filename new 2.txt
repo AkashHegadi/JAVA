@@ -1,0 +1,199 @@
+SQL> select DEPARTMENT_ID,count(*),avg(sal)
+  2  from employees
+  3  where sal between 5000 and 10000
+  4  group by DEPARTMENT_ID
+  5  having count(*)>2;
+where sal between 5000 and 10000
+      *
+ERROR at line 3:
+ORA-00904: "SAL": invalid identifier
+
+
+SQL> select DEPARTMENT_ID,count(*),avg(salary)
+  2  from employees
+  3  where salary between 5000 and 10000
+  4  group by DEPARTMENT_ID
+  5  having count(*)>2;
+
+DEPARTMENT_ID   COUNT(*) AVG(SALARY)
+------------- ---------- -----------
+          100          5        7920
+           50          5        7280
+           80         26  8096.15385
+
+SQL> select DEPARTMENT_ID,count(*),sum(salary)
+  2  from employees
+  3  where DEPARTMENT_ID in (10,20,30)
+  4  group by DEPARTMENT_ID
+  5  having sum(salary)>20000;
+
+DEPARTMENT_ID   COUNT(*) SUM(SALARY)
+------------- ---------- -----------
+           30          6       24900
+
+SQL> select JOB_ID,count(*)
+  2  from employees
+  3  where FIRST_NAME like 'S%'
+  4  group by JOB_ID
+  5  having count(*)>1;
+
+JOB_ID       COUNT(*)
+---------- ----------
+SH_CLERK            2
+PU_CLERK            2
+SA_REP              3
+ST_CLERK            2
+
+SQL> select DEPARTMENT_ID,max(salary)
+  2  from employees
+  3  where COMMISSION_PCT is null
+  4  group by DEPARTMENT_ID
+  5  having max(salary)>8000;
+
+DEPARTMENT_ID MAX(SALARY)
+------------- -----------
+          100       12000
+           30       11000
+           20       13000
+           70       10000
+           90       24000
+          110       12000
+           50        8200
+           60        9000
+
+8 rows selected.
+
+SQL> select JOB_ID,avg(salary)
+  2  from employees
+  3  where salary between 6000 and 12000
+  4  and JOB_ID like '%_MAN'
+  5  group by JOB_ID
+  6  having avg(salary)>8000;
+
+JOB_ID     AVG(SALARY)
+---------- -----------
+PU_MAN           11000
+SA_MAN      11166.6667
+
+SQL> select DEPARTMENT_ID,count(*),min(salary)
+  2  from employees
+  3  where HIRE_DATE like '%2005' or HIRE_DATE like '%2006'
+  4  group by DEPARTMENT_ID
+  5  having min(salary)>4000;
+
+no rows selected
+
+SQL> select JOB_ID,sum(salary)
+  2  from employees
+  3  where LAST_NAME like '%an%
+  4  group by JOB_ID
+  5  having sum(salary)>25000;
+ERROR:
+ORA-01756: quoted string not properly terminated
+
+
+SQL> select JOB_ID,sum(salary)
+  2  from employees
+  3  where LAST_NAME like '%an%'
+  4  group by JOB_ID
+  5  having sum(salary)>25000;
+
+no rows selected
+
+SQL> select DEPARTMENT_ID,avg(salary)
+  2  from employees
+  3  where DEPARTMENT_ID is not null and salary >5000
+  4  group by DEPARTMENT_ID
+  5  having avg(salary)>9000;
+
+DEPARTMENT_ID AVG(SALARY)
+------------- -----------
+           30       11000
+           20        9500
+           70       10000
+           90  19333.3333
+          110       10150
+
+SQL> select JOB_ID,count(*)
+  2  from employees
+  3  where JOB_ID like 'SA%' and salary between 6000 and 12000
+  4  group by JOB_ID
+  5  having count(
+  6  *) >=3;
+
+JOB_ID       COUNT(*)
+---------- ----------
+SA_MAN              3
+SA_REP             30
+
+SQL> select DEPARTMENT_ID,sum(salary)
+  2  from employees
+  3  where DEPARTMENT_ID in(40,50,60) and COMMISSION_PCT is not null
+  4  group by DEPARTMENT_ID
+  5  having sum(salary)>30000;
+
+no rows selected
+
+SQL> select job_id,max(salary)
+  2  from employees
+  3  where job_id like '%_CLERK' and hire_date > '01-JAN-2007'
+  4  group by job_id
+  5  having max(salary)>3500;
+
+no rows selected
+
+SQL> select DEPARTMENT_ID,count(*)
+  2  from employees
+  3  where salary not between 4000 and 8000
+  4  group by DEPARTMENT_ID
+  5  having count(*) > 4;
+
+DEPARTMENT_ID   COUNT(*)
+------------- ----------
+           30          6
+           50         38
+           80         20
+
+SQL> select JOB_ID,sum(salary)
+  2  from employees
+  3  where job_id in ('IT_PROG','SA_MAN') AND salary >6000
+  4  group by job_id
+  5  having sum(salary)>20000;
+
+JOB_ID     SUM(SALARY)
+---------- -----------
+SA_MAN           61000
+
+SQL> select DEPARTMENT_ID,min(salary)
+  2  from employees
+  3  where FIRST_NAME like '%ar%' and DEPARTMENT_ID is not null
+  4  group by DEPARTMENT_ID
+  5  having min(salary)>3000;
+
+DEPARTMENT_ID MIN(SALARY)
+------------- -----------
+           80        6200
+
+SQL> select JOB_ID,avg(salary),count(*)
+  2  from employees
+  3  where HIRE_DATE between (01-JAN-2002) AND (31-DEC-2005)
+  4  group by job;
+group by job
+         *
+ERROR at line 4:
+ORA-00904: "JOB": invalid identifier
+
+
+SQL> select JOB_ID,avg(salary),count(*)
+  2  from employees
+  3  where HIRE_DATE between ('01-JAN-2002') AND ('31-DEC-2005')
+  4  group by job_id
+  5  having avg(salary)>7000 and count(*)>=2;
+
+no rows selected
+
+SQL>
+
+
+
+
