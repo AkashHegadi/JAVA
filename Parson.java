@@ -27,11 +27,12 @@ public class Parson {
         System.out.println("---------------");
         Student s = p.new Student();
         System.out.println("parson age : " + p.age);
-        p.work();
+        s.work();
         System.out.println("\nStudent details");
         System.out.println("---------------");
         System.out.println("Student age : " + s.age);
         s.learn();
+        
     }
 }
 
