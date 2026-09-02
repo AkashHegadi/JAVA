@@ -6,8 +6,6 @@ class Car
 	
 	public static void main(String[] args)
 	{
-		System.out.println();
-
 		Car c1=new Car();
 
 		System.out.println("model : "+c1.model);
@@ -21,7 +19,6 @@ class Car
 		System.out.println("model : "+c2.model);
 		System.out.println("brand : "+c2.brand);
 		System.out.println("price : "+c2.price);
-		
-		System.out.println("end");
+	
 	}
 }
