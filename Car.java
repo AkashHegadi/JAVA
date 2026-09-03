@@ -2,7 +2,7 @@ class Car
 {
 	String model="mustang";
 	String brand="Ford";
-	int price=6000000;
+	int price=6000;
 	
 	public static void main(String[] args)
 	{
