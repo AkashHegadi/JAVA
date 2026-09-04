@@ -7,7 +7,7 @@ class Calculator
 		int num2=15;
 		int sum = num1+num2;
 		int diff=num1-num2;
-		int pro=num1*num2;
+		
 		double qu=num1/num2;
 		double  rema=num1%num2;
 
@@ -15,7 +15,7 @@ class Calculator
 		/*print statements*/
 		System.out.println(sum);
 		System.out.println(diff);
-		System.out.println(pro);
+		
 		System.out.println(qu);
 		System.out.println(rema);
 
