@@ -1,14 +1,14 @@
 public class Parson {
-    int age = 20;
+    int age = 90;
 
     void work() {
-        System.out.println("person is working");
+        System.out.println("person is working in dell");
     }
 
 
     class Student extends Parson {
 
-        int age = 60;
+        int age = 80;
 
         void learn() {
             System.out.println("learning the inheritance concept");
